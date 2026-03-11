@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NoOneOrdinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─── Header ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 96px;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #111;
+    }
+
+    /* ─── Page ─── */
+    .page {
+      padding-top: 96px;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding: 100px 60px 80px;
+      max-width: 800px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease both 0.1s;
+    }
+
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin-bottom: 40px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .hero-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #555;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px;
+      background: #efefef;
+      margin: 0 60px;
+    }
+
+    /* ─── Split Section ─── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 80px 0;
+      opacity: 0;
+      animation: fadeUp 0.9s ease both 0.3s;
+    }
+
+    .split-image {
+      padding-left: 60px;
+    }
+
+    .split-image img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .split-content {
+      padding: 0 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-tag {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 24px;
+    }
+
+    .split-title {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .split-text {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #666;
+    }
+
+    /* ─── Values ─── */
+    .values {
+      padding: 80px 60px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease both 0.4s;
+    }
+
+    .values-tag {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 48px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .value-item {
+      border-top: 1px solid #efefef;
+      padding-top: 24px;
+    }
+
+    .value-num {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: #ddd;
+      margin-bottom: 16px;
+    }
+
+    .value-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .value-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #888;
+    }
+
+    /* ─── Contact ─── */
+    .contact {
+      padding: 80px 60px 100px;
+      border-top: 1px solid #efefef;
+      opacity: 0;
+      animation: fadeUp 0.9s ease both 0.5s;
+    }
+
+    .contact-tag {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 40px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .contact-item {}
+
+    .contact-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      font-weight: 300;
+      color: #333;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-value a {
+      transition: color 0.2s;
+    }
+
+    .contact-value a:hover {
+      color: #999;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid #efefef;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: #bbb;
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #ddd;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 960px) {
+      header { padding: 0 32px; height: 80px; }
+      .page { padding-top: 80px; }
+      .brand { font-size: 22px; }
+      .hero { padding: 72px 32px 60px; }
+      .hero-title { font-size: 32px; }
+      .divider { margin: 0 32px; }
+      .split { grid-template-columns: 1fr; padding: 60px 0; }
+      .split-image { padding: 0 32px; }
+      .split-content { padding: 40px 32px 0; }
+      .values { padding: 60px 32px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .contact { padding: 60px 32px 80px; }
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      footer { padding: 24px 32px; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; height: 64px; }
+      .page { padding-top: 64px; }
+      .brand { font-size: 18px; }
+      nav { gap: 24px; }
+      nav a { font-size: 10px; }
+      .hero { padding: 48px 20px 40px; }
+      .hero-title { font-size: 26px; }
+      .hero-text { font-size: 14px; }
+      .divider { margin: 0 20px; }
+      .split-image { padding: 0 20px; }
+      .split-content { padding: 32px 20px 0; }
+      .values { padding: 48px 20px; }
+      .values-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact { padding: 48px 20px 60px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">NoOneOrdinary</a>
+    <nav>
+      <a href="index.html">Archive</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html" class="active">About</a>
+      <a href="yours.html">Yours</a>
+    </nav>
+  </header>
+
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="hero-tag">About</p>
+      <h1 class="hero-title">
+        Objects made for<br>
+        <em>everyday life.</em>
+      </h1>
+      <p class="hero-text">
+        NoOneOrdinary는 일상의 물건을 다시 바라보는 브랜드입니다.<br>
+        디자인된 오브제, 취향이 담긴 콘텐츠, 그리고 직접 만든 굿즈를 통해<br>
+        평범한 공간과 순간을 특별하게 만드는 것을 추구합니다.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Split -->
+    <div class="split">
+      <div class="split-image">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Studio">
+      </div>
+      <div class="split-content">
+        <p class="split-tag">Philosophy</p>
+        <h2 class="split-title">아무것도 평범하지 않다</h2>
+        <p class="split-text">
+          일상 속 작은 물건 하나, 아침에 마시는 커피잔, 책상 위 작은 오브제 하나가
+          하루의 분위기를 바꿉니다. NoOneOrdinary는 그 디테일에 집중합니다.
+          쓸모와 아름다움이 공존하는 물건을, 직접 선별하고 만들어 소개합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Values -->
+    <div class="values">
+      <p class="values-tag">What we do</p>
+      <div class="values-grid">
+        <div class="value-item">
+          <p class="value-num">01</p>
+          <p class="value-title">Object Design</p>
+          <p class="value-text">
+            직접 디자인하고 제작하는 오브제. 재료와 형태에 집착하고,
+            오래 곁에 두고 싶은 물건을 만듭니다.
+          </p>
+        </div>
+        <div class="value-item">
+          <p class="value-num">02</p>
+          <p class="value-title">Content</p>
+          <p class="value-text">
+            영상과 웹 매거진 형태로 제작하는 콘텐츠. 공간, 물건,
+            취향에 대한 이야기를 담습니다.
+          </p>
+        </div>
+        <div class="value-item">
+          <p class="value-num">03</p>
+          <p class="value-title">Goods</p>
+          <p class="value-text">
+            한정 수량으로 제작되는 크리에이티브 굿즈. 브랜드의 세계관을
+            작은 물건에 담아 전달합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact">
+      <p class="contact-tag">Contact</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <p class="contact-label">Email</p>
+          <p class="contact-value">
+            <a href="mailto:hello@nooneordinary.com">hello@nooneordinary.com</a>
+          </p>
+        </div>
+        <div class="contact-item">
+          <p class="contact-label">Instagram</p>
+          <p class="contact-value">
+            <a href="#" target="_blank">@nooneordinary</a>
+          </p>
+        </div>
+        <div class="contact-item">
+          <p class="contact-label">Inquiry</p>
+          <p class="contact-value">
+            콜라보 및 협업 문의는 이메일로 연락주세요
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-brand">NoOneOrdinary</span>
+    <span class="footer-copy">© 2025</span>
+  </footer>
+
+</body>
+</html>

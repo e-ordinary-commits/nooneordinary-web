@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoOneOrdinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─── Header ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 96px;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #111;
+    }
+
+    /* ─── Page ─── */
+    .page {
+      padding-top: 96px;
+    }
+
+    /* ─── Archive Header ─── */
+    .archive-header {
+      padding: 64px 60px 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .archive-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .archive-count {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #ddd;
+    }
+
+    /* ─── 4-Column Grid ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 0 60px 100px;
+    }
+
+    .grid-item {
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 0.7s ease both;
+      animation-delay: calc(var(--i) * 0.06s);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .img-wrap {
+      overflow: hidden;
+      background: #f5f5f5;
+      aspect-ratio: 4 / 5;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .grid-item:hover .img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .item-meta {
+      padding: 9px 0 2px;
+    }
+
+    .item-category {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 11px;
+      font-weight: 300;
+      color: #333;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid #efefef;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: #bbb;
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #ddd;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      header { padding: 0 32px; height: 80px; }
+      .page { padding-top: 80px; }
+      .brand { font-size: 22px; }
+      .archive-header { padding: 48px 32px 28px; }
+      .grid { padding: 0 32px 80px; gap: 8px; }
+      footer { padding: 24px 32px; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; height: 64px; }
+      .page { padding-top: 64px; }
+      .brand { font-size: 18px; }
+      nav { gap: 24px; }
+      nav a { font-size: 10px; }
+      .archive-header { padding: 32px 20px 20px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 0 20px 60px; }
+      footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">NoOneOrdinary</a>
+    <nav>
+      <a href="index.html" class="active">Archive</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="yours.html">Yours</a>
+    </nav>
+  </header>
+
+  <div class="page">
+
+    <div class="archive-header">
+      <span class="archive-label">Archive</span>
+      <span class="archive-count">12 Works</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="grid-item" style="--i:1">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Ceramic Object No.01" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Product</p>
+          <p class="item-title">Ceramic Object No.01</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:2">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Spring Edit 2024" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Editorial</p>
+          <p class="item-title">Spring Edit 2024</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:3">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Table Study" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Object</p>
+          <p class="item-title">Table Study</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:4">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Issue 03" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Magazine</p>
+          <p class="item-title">Issue 03 — On Materiality</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:5">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Woven Tray" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Product</p>
+          <p class="item-title">Woven Tray</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:6">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?w=600&q=80" alt="Behind the Make" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Content</p>
+          <p class="item-title">Behind the Make</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:7">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=600&q=80" alt="Concrete Series" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Object</p>
+          <p class="item-title">Concrete Series</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:8">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="Everyday Objects" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Editorial</p>
+          <p class="item-title">Everyday Objects</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:9">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80" alt="Studio Tour" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Content</p>
+          <p class="item-title">Studio Tour</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:10">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&q=80" alt="Linen Collection" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Product</p>
+          <p class="item-title">Linen Collection</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:11">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Glass Vase No.02" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Product</p>
+          <p class="item-title">Glass Vase No.02</p>
+        </div>
+      </div>
+
+      <div class="grid-item" style="--i:12">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Wood Block Set" loading="lazy">
+        </div>
+        <div class="item-meta">
+          <p class="item-category">Object</p>
+          <p class="item-title">Wood Block Set</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-brand">NoOneOrdinary</span>
+    <span class="footer-copy">© 2025</span>
+  </footer>
+
+</body>
+</html>
